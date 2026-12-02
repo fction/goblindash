@@ -129,11 +129,11 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   --card-width-limit: min(19.125rem, 42dvh, 68vw);
   display: grid;
   grid-auto-flow: column;
-  /* Narrow rows scroll once the cards reach their readable width. */
-  grid-auto-columns: minmax(min(16.25rem, var(--card-width-limit)), var(--card-width-limit));
-  justify-content: space-between;
+  /* Each card keeps its own width as more items are added to the row. */
+  grid-auto-columns: min(var(--card-width-limit), max(16.25rem, 24vw));
+  justify-content: start;
   align-items: center;
-  gap: clamp(10px, 1.0933cqi, 16px);
+  gap: 0;
   block-size: calc(var(--card-width-limit) / var(--card-ratio));
   min-inline-size: 0;
   overflow: auto hidden;
@@ -148,12 +148,18 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   --card-radius: 22px;
   --arrow-size: clamp(29px, 17cqw, 60px);
 }
+.bank-card, .order-card-tile {
+  width: 100%; aspect-ratio: var(--card-ratio); border-radius: var(--card-radius);
+}
 .bank-card {
-  position: relative; display: block; width: 100%; aspect-ratio: var(--card-ratio);
-  border-radius: var(--card-radius); isolation: isolate; overflow: hidden;
+  position: relative; display: block; isolation: isolate; overflow: hidden;
   text-align: left; color: #f8f9f6; --card-muted: #d0d3ce;
 }
-.bank-card:focus-visible { outline-offset: -4px; }
+.order-card-tile {
+  display: grid; place-items: center; border: 1px solid #646864; color: var(--muted);
+}
+.order-card-tile .glyph { width: clamp(26px, 11cqw, 34px); height: auto; }
+.bank-card:focus-visible, .order-card-tile:focus-visible { outline-offset: -4px; }
 .bank-card[data-card="silver"] { color: #141814; --card-muted: #384038; }
 .bank-card[data-card="acid"] { color: #082d14; --card-muted: #164822; }
 .card-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; }
@@ -186,6 +192,7 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   .card-details-button::before { content: ""; position: absolute; width: max(100%, 44px); aspect-ratio: 1; border-radius: 50%; }
 }
 @media (hover: hover) {
+  .order-card-tile:hover { background: var(--surface); border-color: var(--muted); color: var(--text); }
   .card-details-button:hover { background: #313731; }
   .card-details-button[data-card-details="graphite"]:hover { background: #e4e7e2; }
 }

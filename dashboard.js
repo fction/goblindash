@@ -100,7 +100,7 @@ function renderCards() {
   totalBalance.textContent = compactTotal ? "$" + compactFormat.format(totalAmount) : fullTotal;
   totalBalance.title = compactTotal ? fullTotal : "";
 
-  cardStrip.innerHTML = Object.entries(cards).map(([key, card]) => {
+  const issuedCardMarkup = Object.entries(cards).map(([key, card]) => {
     const fullBalance = balanceText(card);
     const value = fullBalance.length > 13 ? "$" + compactFormat.format(card.balanceCents / 100) : fullBalance;
     return `<div class="card-tile">
@@ -118,6 +118,11 @@ function renderCards() {
       </button>
     </div>`;
   }).join("");
+  cardStrip.innerHTML = `${issuedCardMarkup}
+    <button class="card-tile order-card-tile" type="button" data-action="order-card"
+      aria-label="Order a new card" title="Order a new card" aria-haspopup="dialog" aria-controls="sheet">
+      ${glyph("order-card")}
+    </button>`;
 }
 
 function matches(entry) {
