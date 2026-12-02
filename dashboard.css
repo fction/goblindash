@@ -17,8 +17,8 @@
   --accent: #c4fa1d;
   --brand: #00ff59;
   --credit: #74dfa0;
-  --gap: clamp(16px, 1.604vw, 24px);
-  --panel-pad: clamp(17px, 1.6764vw, 26px);
+  --gap: clamp(16px, 1.604cqi, 24px);
+  --panel-pad: clamp(17px, 1.6764cqi, 26px);
   font-family: "Dashboard Inter", Inter, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,10 +29,13 @@ html, body {
   overflow: hidden;
   overscroll-behavior: none;
 }
+html { background: var(--surface); }
 body {
-  margin: 0;
+  max-inline-size: 80rem;
+  margin: 0 auto;
+  container-type: inline-size;
   color: var(--text);
-  background: #141414 url("assets/frame-edge.png") center / 100% 100% fixed no-repeat;
+  background: #141414 url("assets/frame-edge.png") center / 100% 100% no-repeat;
   font-size: 15px;
 }
 button, input, select { font: inherit; color: inherit; }
@@ -49,11 +52,11 @@ img { display: block; }
 .skip:focus { position: fixed; top: 10px; left: 16px; z-index: 10; background: #fff; color: #111; padding: 10px; }
 .app-shell {
   margin: 9px 15px 4px 7px;
-  padding: 19px var(--gap) 18px 19px;
+  padding: clamp(12px, 2.6dvh, 19px) var(--gap) clamp(12px, 2.5dvh, 18px) 19px;
   height: calc(100vh - 13px);
   height: calc(100dvh - 13px);
   display: grid;
-  grid-template-columns: clamp(202px, 19.752vw, 308px) minmax(0, 1fr);
+  grid-template-columns: clamp(202px, 19.752cqi, 308px) minmax(0, 1fr);
   gap: var(--gap);
   border-radius: 32px;
   background: var(--black);
@@ -84,7 +87,10 @@ img { display: block; }
   .nav-item:hover .glyph { color: var(--sidebar-accent-foreground); }
 }
 .sidebar-footer { margin-top: auto; }
-main { display: grid; grid-template-rows: clamp(64px, 9.15vh, 89px) auto minmax(0, 1fr); gap: var(--gap); min-width: 0; min-height: 0; }
+main {
+  display: grid; grid-template-rows: clamp(48px, 9.15dvh, 66px) auto minmax(0, 1fr);
+  gap: clamp(10px, 2.2dvh, 16px); min-width: 0; min-height: 0;
+}
 .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 14px 7px 0; }
 .page-title, .top-actions { display: flex; align-items: center; }
 .page-title { gap: 12px; }
@@ -101,32 +107,45 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
 .order-card .glyph { width: 26px; height: 26px; }
 .close .glyph { width: 20px; height: 20px; }
 .mobile-menu, .sidebar .drawer-close { display: none; }
-.cards-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 1.4vh, 14px); min-width: 0; }
+.cards-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 1.4dvh, 12px); min-width: 0; }
 .balance-overview {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 13px var(--panel-pad); background: var(--surface); border-radius: 22px;
+  padding: clamp(5px, 1.1dvh, 11px) var(--panel-pad); background: var(--surface); border-radius: 22px;
 }
 .balance-overview h2 { color: var(--muted); font-size: 13px; line-height: 1.25; font-weight: 500; }
 .total-balance {
   margin-top: 4px;
-  font-size: clamp(23px, 2.75vw, 36px); line-height: 1.05; font-weight: 630;
+  font-size: clamp(23px, 3.6dvh, 32px); line-height: 1.05; font-weight: 630;
   font-variant-numeric: tabular-nums; letter-spacing: -.04em; white-space: nowrap;
 }
 .verification-toggle {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  flex: none; min-height: 42px; padding: 0 17px; border-radius: 999px;
+  flex: none; min-height: clamp(34px, 5dvh, 42px); padding: 0 17px; border-radius: 999px;
   background: var(--selected); color: var(--text); font-size: 13px; font-weight: 550; white-space: nowrap;
 }
 .verification-toggle:hover { background: #333; }
 .verification-toggle .glyph { width: 17px; height: 17px; margin-inline: .5px; translate: 0 .5px; color: var(--secondary-foreground); }
-.card-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.0933vw, 16px); }
+.card-strip {
+  --card-ratio: 1.635;
+  --card-gap: clamp(10px, 1.0933cqi, 16px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap);
+}
+@media (min-width: 761px) {
+  .card-strip {
+    /* Reserve the row by window height so widening the cards preserves the ledger viewport. */
+    --card-width-limit: min(19.125rem, 42dvh);
+    max-inline-size: calc(3 * var(--card-width-limit) + 2 * var(--card-gap));
+    block-size: calc(var(--card-width-limit) / var(--card-ratio));
+    align-items: center;
+  }
+}
 .card-tile {
   position: relative; min-width: 0; container-type: inline-size;
   --card-radius: 22px;
   --arrow-size: clamp(29px, 17cqw, 60px);
 }
 .bank-card {
-  position: relative; display: block; width: 100%; aspect-ratio: 1.635 / 1;
+  position: relative; display: block; width: 100%; aspect-ratio: var(--card-ratio);
   border-radius: var(--card-radius); isolation: isolate; overflow: hidden;
   text-align: left; color: #f8f9f6; --card-muted: #d0d3ce;
 }
@@ -184,11 +203,11 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   border-radius: calc(var(--card-radius) * .36);
 }
 .ledger {
-  --toolbar-target: 44px;
+  --toolbar-target: clamp(34px, 5.25dvh, 44px);
   --ledger-title-size: 18px;
   --search-icon-size: calc(var(--ledger-title-size) - 1px);
-  --row-gutter: clamp(7px, .7vw, 12px);
-  display: flex; flex-direction: column; min-height: 0; padding: 26px var(--panel-pad) 4px;
+  --row-gutter: clamp(7px, .7cqi, 12px);
+  display: flex; flex-direction: column; min-height: 0; padding: clamp(8px, 2.4dvh, 20px) var(--panel-pad) 4px;
 }
 .ledger:focus:not(:focus-visible) { outline: none; }
 .ledger-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--toolbar-target); flex: none; }
@@ -351,19 +370,9 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
 .faq-item p { margin-top: 9px; }
 .nav-scrim { display: none; }
 @media (max-height: 750px) and (min-width: 761px) {
-  main { gap: clamp(12px, 2.2vh, var(--gap)); }
-  .balance-overview { padding-block: 8px; }
-  .total-balance { font-size: 26px; }
-  .verification-toggle { min-height: 36px; }
-  .card-strip { max-width: 130dvh; }
-  .ledger { padding-top: 17px; --toolbar-target: 38px; }
   .main-nav { margin-top: 25px; }
 }
 @media (max-height: 450px) and (min-width: 761px) {
-  .app-shell { padding-block: 12px; }
-  main { grid-template-rows: 48px auto minmax(0, 1fr); gap: 10px; }
-  .card-strip { max-width: 118dvh; }
-  .ledger { padding-top: 8px; --toolbar-target: 34px; }
   .main-nav { margin-top: 12px; }
   .nav-item { height: 37px; }
 }
@@ -395,11 +404,12 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   h1 { font-size: 21px; }
   .cards-overview { flex: none; }
   .balance-overview { padding: 10px 13px; border-radius: 15px; }
+  .total-balance { font-size: 23px; }
   .verification-toggle { min-height: 38px; padding-inline: 12px; }
   .card-strip { display: flex; flex: none; gap: 10px; overflow-x: auto; padding: 3px; margin: -3px; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .card-strip::-webkit-scrollbar { display: none; }
   .card-tile { flex: 0 0 clamp(197px, 68vw, 300px); --card-radius: 15px; --arrow-size: clamp(44px, 17cqw, 54px); scroll-snap-align: start; }
-  .ledger { flex: 1; padding: 18px 14px 7px; border-radius: 18px; --ledger-title-size: 17px; }
+  .ledger { flex: 1; padding: 18px 14px 7px; border-radius: 18px; --ledger-title-size: 17px; --toolbar-target: 44px; }
   .entry-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
   .date-col { display: none; }
   .transaction { padding-block: 10px; }
