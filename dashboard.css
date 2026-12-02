@@ -31,8 +31,7 @@ html, body {
 }
 html { background: var(--surface); }
 body {
-  max-inline-size: 80rem;
-  margin: 0 auto;
+  margin: 0;
   container-type: inline-size;
   color: var(--text);
   background: #141414 url("assets/frame-edge.png") center / 100% 100% no-repeat;
@@ -56,7 +55,7 @@ img { display: block; }
   height: calc(100vh - 13px);
   height: calc(100dvh - 13px);
   display: grid;
-  grid-template-columns: clamp(202px, 19.752cqi, 308px) minmax(0, 1fr);
+  grid-template-columns: clamp(202px, 19.752cqi, 16rem) minmax(0, 1fr);
   gap: var(--gap);
   border-radius: 32px;
   background: var(--black);
@@ -127,14 +126,15 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
 .verification-toggle .glyph { width: 17px; height: 17px; margin-inline: .5px; translate: 0 .5px; color: var(--secondary-foreground); }
 .card-strip {
   --card-ratio: 1.635;
-  --card-gap: clamp(10px, 1.0933cqi, 16px);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap);
+  --card-width-limit: min(19.125rem, 42dvh);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--card-width-limit)));
+  gap: clamp(10px, 1.0933cqi, 16px);
 }
 @media (min-width: 761px) {
   .card-strip {
-    /* Reserve the row by window height so widening the cards preserves the ledger viewport. */
-    --card-width-limit: min(19.125rem, 42dvh);
-    max-inline-size: calc(3 * var(--card-width-limit) + 2 * var(--card-gap));
+    /* Extra horizontal space goes between cards. Window height sets the row height. */
+    justify-content: space-between;
     block-size: calc(var(--card-width-limit) / var(--card-ratio));
     align-items: center;
   }
