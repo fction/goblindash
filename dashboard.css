@@ -126,21 +126,25 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
 .verification-toggle .glyph { width: 17px; height: 17px; margin-inline: .5px; translate: 0 .5px; color: var(--secondary-foreground); }
 .card-strip {
   --card-ratio: 1.635;
-  --card-width-limit: min(19.125rem, 42dvh);
+  --card-width-limit: min(19.125rem, 42dvh, 68vw);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, var(--card-width-limit)));
+  grid-auto-flow: column;
+  /* Narrow rows scroll once the cards reach their readable width. */
+  grid-auto-columns: minmax(min(16.25rem, var(--card-width-limit)), var(--card-width-limit));
+  justify-content: space-between;
+  align-items: center;
   gap: clamp(10px, 1.0933cqi, 16px);
+  block-size: calc(var(--card-width-limit) / var(--card-ratio));
+  min-inline-size: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-@media (min-width: 761px) {
-  .card-strip {
-    /* Extra horizontal space goes between cards. Window height sets the row height. */
-    justify-content: space-between;
-    block-size: calc(var(--card-width-limit) / var(--card-ratio));
-    align-items: center;
-  }
-}
+.card-strip::-webkit-scrollbar { display: none; }
 .card-tile {
   position: relative; min-width: 0; container-type: inline-size;
+  scroll-snap-align: start;
   --card-radius: 22px;
   --arrow-size: clamp(29px, 17cqw, 60px);
 }
@@ -149,6 +153,7 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   border-radius: var(--card-radius); isolation: isolate; overflow: hidden;
   text-align: left; color: #f8f9f6; --card-muted: #d0d3ce;
 }
+.bank-card:focus-visible { outline-offset: -4px; }
 .bank-card[data-card="silver"] { color: #141814; --card-muted: #384038; }
 .bank-card[data-card="acid"] { color: #082d14; --card-muted: #164822; }
 .card-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; }
@@ -406,9 +411,7 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   .balance-overview { padding: 10px 13px; border-radius: 15px; }
   .total-balance { font-size: 23px; }
   .verification-toggle { min-height: 38px; padding-inline: 12px; }
-  .card-strip { display: flex; flex: none; gap: 10px; overflow-x: auto; padding: 3px; margin: -3px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .card-strip::-webkit-scrollbar { display: none; }
-  .card-tile { flex: 0 0 clamp(197px, 68vw, 300px); --card-radius: 15px; --arrow-size: clamp(44px, 17cqw, 54px); scroll-snap-align: start; }
+  .card-strip { block-size: auto; }
   .ledger { flex: 1; padding: 18px 14px 7px; border-radius: 18px; --ledger-title-size: 17px; --toolbar-target: 44px; }
   .entry-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
   .date-col { display: none; }
@@ -430,7 +433,6 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   .balance-overview h2 { font-size: 11px; }
   .total-balance { margin-top: 2px; font-size: 20px; }
   .verification-toggle { min-height: 34px; }
-  .card-tile { max-width: 50dvh; --arrow-size: clamp(31px, 17cqw, 44px); }
   .ledger { padding-block: 8px 4px; --toolbar-target: 34px; }
 }
 @media (max-width: 540px) {
