@@ -133,7 +133,7 @@ h1 { font-size: 24px; font-weight: 650; line-height: 1.2; letter-spacing: -.7px;
   grid-auto-columns: min(var(--card-width-limit), max(16.25rem, 24vw));
   justify-content: start;
   align-items: center;
-  gap: 0;
+  column-gap: 8px;
   block-size: calc(var(--card-width-limit) / var(--card-ratio));
   min-inline-size: 0;
   overflow: auto hidden;
