@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Dashboard · Goblin Cards</title>
+  <link rel="icon" href="assets/goblin-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/icon-theme.css">
+  <link rel="stylesheet" href="assets/glyphs.css">
+  <link rel="stylesheet" href="dashboard.css?v=outline-r25">
+  <script src="dashboard.js?v=outline-r20" defer></script>
+</head>
+<body>
+  <a class="skip" href="#activity">Skip to transactions</a>
+  <div class="app-shell">
+    <div class="nav-scrim" hidden></div>
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+      <button class="brand" data-action="dashboard" aria-label="Goblin Cards dashboard">
+        <img src="assets/goblin-mark.svg" alt="" width="39" height="34">
+        <span>Goblin Cards</span>
+      </button>
+      <button class="drawer-close close" type="button" data-action="close-menu" aria-label="Close navigation"><svg class="glyph" data-glyph="close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#close"></use></svg></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item" data-action="cards" aria-haspopup="dialog"><svg class="glyph" data-glyph="card-deck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#card-deck"></use></svg>My cards</button>
+        <button class="nav-item" data-action="dashboard" aria-current="page"><svg class="glyph" data-glyph="overview" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#overview"></use></svg>Dashboard</button>
+        <button class="nav-item" data-action="topup" aria-haspopup="dialog"><svg class="glyph" data-glyph="top-up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#top-up"></use></svg>Top-up</button>
+        <button class="nav-item" data-action="security" aria-haspopup="dialog"><svg class="glyph" data-glyph="security" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#security"></use></svg>Security</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="nav-item" data-action="faq" aria-haspopup="dialog"><svg class="glyph" data-glyph="help" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#help"></use></svg>FAQs</button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="page-title">
+          <button class="round mobile-menu" data-action="menu" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg class="glyph" data-glyph="navigation" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#navigation"></use></svg></button>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <button class="round order-card" type="button" data-action="order-card" title="Order a new card" aria-label="Order a new card" aria-haspopup="dialog">
+            <svg class="glyph" data-glyph="order-card" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#order-card"></use></svg>
+          </button>
+          <button class="round" data-action="notifications" title="Notifications" aria-label="Notifications"><svg class="glyph" data-glyph="notifications" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#notifications"></use></svg></button>
+          <button class="round profile" data-action="profile" title="Account" aria-label="Open account"><img src="assets/avatar.png" alt="" width="51" height="51"></button>
+        </div>
+      </header>
+      <div class="cards-overview">
+        <section class="balance-overview" aria-labelledby="total-balance-title">
+          <div>
+            <h2 id="total-balance-title">Total balance</h2>
+            <p class="total-balance" id="total-balance"></p>
+          </div>
+          <button type="button" class="verification-toggle" data-action="verification" aria-haspopup="dialog"><svg class="glyph" data-glyph="verification" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#verification"></use></svg>Verification codes</button>
+        </section>
+        <section class="card-strip" id="card-strip" aria-label="Your cards"></section>
+      </div>
+      <section class="ledger" id="activity" aria-labelledby="ledger-title" tabindex="-1">
+        <div class="ledger-toolbar">
+          <div class="ledger-heading">
+            <h2 id="ledger-title">Transactions</h2>
+            <div class="type-control">
+              <button class="type-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="type-popover">
+                <span>Filters</span><span id="type-count" hidden></span><svg class="glyph" data-glyph="chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#chevron"></use></svg>
+              </button>
+              <div class="type-popover" id="type-popover" tabindex="-1" hidden>
+                <fieldset id="transaction-types">
+                  <legend>Transaction type</legend>
+                  <label><input type="checkbox" value="payments"><svg class="glyph filter-check" data-glyph="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#check"></use></svg><span>Card payments</span></label>
+                  <label><input type="checkbox" value="withdrawals"><svg class="glyph filter-check" data-glyph="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#check"></use></svg><span>Cash withdrawals</span></label>
+                  <label><input type="checkbox" value="topups"><svg class="glyph filter-check" data-glyph="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#check"></use></svg><span>Top-ups</span></label>
+                </fieldset>
+                <fieldset>
+                  <legend>Status</legend>
+                  <label><input type="checkbox" id="declined-only"><svg class="glyph filter-check" data-glyph="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#check"></use></svg><span>Declined</span></label>
+                </fieldset>
+                <div class="type-actions">
+                  <button type="button" id="clear-types">Reset</button>
+                  <button type="button" id="done-types">Done</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="transaction-search" type="button" data-action="search" title="Search transactions" aria-label="Search transactions" aria-haspopup="dialog">
+            <svg class="glyph" data-glyph="search" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#search"></use></svg>
+          </button>
+        </div>
+        <div id="filter-summary" class="filter-summary" hidden></div>
+        <ul class="transaction-list" id="transaction-list" aria-label="Transactions"></ul>
+        <p class="empty" id="empty-message" hidden>No matching transactions. <button type="button" data-action="reset">Clear filters</button></p>
+        <span class="sr-only" aria-live="polite" role="status" id="result-count"></span>
+      </section>
+    </main>
+  </div>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <header class="sheet-header">
+      <h2 id="sheet-title"></h2>
+      <button type="button" class="close" aria-label="Close" title="Close" autofocus>
+        <svg class="glyph" data-glyph="close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="assets/glyphs.svg?v=58f9eb5eff48#close"></use></svg>
+      </button>
+    </header>
+    <div id="sheet-body" class="sheet-body"></div>
+  </dialog>
+</body>
+</html>

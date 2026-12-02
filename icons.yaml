@@ -1,0 +1,19 @@
+product: Goblin Cards dashboard for cardholders
+personality: [precise, quiet, confident]
+sizes: [12, 14, 16, 18, 20, 22, 24, 26]
+dir: artwork/icons
+avoid: [chamfered corners, drop shadows, permanent active-state colors]
+dna:
+  style: outline
+  stroke: 2
+  grid: 24
+  padding: 1
+  keylines: { circle: 19, square: 18, portrait: [17, 20], landscape: [20, 15] }
+  corners: { family: circular, radius: { large: 4, small: 2 }, largeThreshold: 8 }
+  caps: round
+  joins: round
+  angles: [0, 35, 45, 90]
+  detail: low
+  minGap: 1.5
+  badge: { position: bottom-right, size: 7, gap: 2 }
+  signature: Open rounded contours with level edges. Compact controls and the card-detail arrow use optical stroke weights.

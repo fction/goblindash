@@ -1,0 +1,14 @@
+.glyph {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  fill: none;
+  shape-rendering: geometricPrecision;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .glyph { forced-color-adjust: preserve-parent-color; }
+}
